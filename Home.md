@@ -98,7 +98,7 @@ For example, suppose a chess game skill is developed using APL. In traditional J
 * The following example shows a usage of dynamic ask-sdk-jsx-for-apl APL Response to check for the viewport shape on runtime and service different width and height values for the APL documents.
 
 ```javascript
-//LaunchIntentHandler.jsx
+// LaunchIntentHandler.jsx
 
 import * as React from 'react';
 import * as Alexa from 'ask-sdk-core';
@@ -133,7 +133,7 @@ class LaunchIntentHandler {
 ```
 
 ```javascript
-//apl/LaunchApl.jsx
+// apl/LaunchApl.jsx
 
 import * as React from 'react';
 import { APL, MainTemplate, Frame, Container, Text } from 'ask-sdk-jsx-for-apl';
@@ -168,4 +168,75 @@ export class LaunchApl extends React.Component {
       );
     }
 }
+```
+
+#### 2. Readability, Reusability and Reliability
+
+In the traditional JSON-based APL, a reuse of components can get complicated. Without use of layouts, multiple copies of same structure can exist and code change management can get very complex. With ask-sdk-jsx-for-apl, however, the reusability issue is resolved by simply creating new instances of a defined component class, making changes very fast and reliable.
+
+* The following example shows the reuse of Container component to serve different content.
+
+```javascript
+// apl/WorkoutApl.jsx
+
+import * as React from 'react';
+import { APL, Container, Image, Text } from 'ask-sdk-jsx-for-apl';
+import WorkoutColumn from './workout-column-apl';
+
+class WorkoutApl extends React.Component {
+    private renderWorkoutPartsImage() { ... }
+    private renderWorkoutStepsImages() { ... }
+    private renderWorkoutStepsTexts() { ... }
+
+    render() {
+        return (
+            <APL theme="dark">
+                <MainTemplate>
+                    <Container width="100%" height="80vh" direction="row">
+                        <WorkoutColumn>
+                            {
+                                this.renderWorkoutPartsImage();
+                            }
+                        </WorkoutColumn>
+                        <WorkoutColumn>
+                            {
+                                this.renderWorkoutStepsImages();
+                            }
+                        </WorkoutColumn>
+                        <WorkoutColumn>
+                            {
+                                this.renderWorkoutStepsTexts();
+                            }
+                        </WorkoutColumn>
+                    </Container>
+                </MainTemplate>
+            </APL>
+        );
+    }
+}
+
+export default WorkoutApl;
+```
+```javascript
+// apl/WorkoutColumn.jsx
+
+import * as React from 'react';
+import { Container } from 'ask-sdk-jsx-for-apl';
+
+class WorkoutColumn extends React.Component {
+    render() {
+        return (
+            <Container width="30%" height="100%"
+                paddingBottom="16dp"
+                paddingLeft="16dp"
+                paddingRight="16dp"
+                paddingTop="16dp"
+                spacing="16dp">
+                {this.props.children}
+            </Container>
+        );
+    }
+}
+
+export default WorkoutColumn;
 ```
