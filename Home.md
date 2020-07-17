@@ -32,7 +32,7 @@ module.exports = { handler };
 
 import * as Alexa from 'ask-sdk';
 import * as React from "react";
-import { LaunchAplDocument } from './apl/LaunchAplDocument';
+import { LaunchApl } from './apl/LaunchApl';
 import { AplDocument } from 'ask-sdk-jsx-for-apl';
 
 class LaunchIntentHandler {
@@ -43,7 +43,7 @@ class LaunchIntentHandler {
     handle(handlerInput) {
         const responseBuilder = handlerInput.responseBuilder;
         return responseBuilder
-            .addDirective(new AplDocument(<LaunchAplDocument />).getDirective())
+            .addDirective(new AplDocument(<LaunchApl />).getDirective())
             .speak("Welcome to my first Vesper skill")
             .getResponse();
     }
@@ -52,12 +52,12 @@ module.exports = { LaunchIntentHandler };
 ```
 
 ```javascript
-// apl/LaunchAplDocument.jsx
+// apl/LaunchApl.jsx
 
 import * as React from 'react';
 import { APL, MainTemplate, Frame, Container, Text } from 'ask-sdk-jsx-for-apl';
 
-export class LaunchAplDocument extends React.Component {
+export class LaunchApl extends React.Component {
     constructor(props) {
         super(props);
         this.launchMessage = 'Welcome to my first ask-sdk-jsx-for-apl skill!';
@@ -97,4 +97,75 @@ For example, suppose a chess game skill is developed using APL. In traditional J
 
 * The following example shows a usage of dynamic ask-sdk-jsx-for-apl APL Response to check for the viewport shape on runtime and service different width and height values for the APL documents.
 
+```javascript
+//LaunchIntentHandler.jsx
 
+import * as React from 'react';
+import * as Alexa from 'ask-sdk-core';
+
+import { LaunchApl } from './apl/LaunchApl';
+
+class LaunchIntentHandler {
+    canHandle(handlerInput) {
+        return Alexa.getRequestType(handlerInput.requestEnvelope) === 'LaunchRequest';
+    }
+
+    handle(handlerInput) {
+        const responseBuilder = handlerInput.responseBuilder;
+        const viewportShape = handlerInput.requestEnvelope.context.Viewport.shape;
+        const aplParameters = {
+          width: '100vw',
+          height: '100vh'
+        };
+        if (viewportShape === 'ROUND') {
+          aplParameters.width = '80vh';
+          aplParameters.height = '80vh';
+        }
+        const LaunchAplDocument = new AplDocument(
+            <LaunchApl aplParameters={aplParameters}/>
+        ).getDirective();
+        return responseBuilder
+            .addDirective(LaunchAplDocument)
+            .speak("Welcome to my first ask-sdk-jsx-for-apl skill")
+            .getResponse();
+    }
+};
+```
+
+```javascript
+//apl/LaunchApl.jsx
+
+import * as React from 'react';
+import { APL, MainTemplate, Frame, Container, Text } from 'ask-sdk-jsx-for-apl';
+
+export class LaunchApl extends React.Component {
+    constructor(props) {
+        super(props);
+        this.launchMessage = 'Welcome to my first ask-sdk-jsx-for-apl skill!';
+    }
+    render() {
+      return (
+        <APL theme="dark">
+          <MainTemplate>
+            <Frame
+              width={this.props.aplParameters.width}
+              height={this.props.aplParameters.height}
+              backgroundColor="rgb(22,147,165)"
+            >
+              <Container
+                alignItems="center"
+                justifyContent="spaceAround"
+              >
+                <Text
+                  text={this.launchMessage}
+                  fontSize="50px"
+                  color="rgb(251,184,41)"
+                />
+              </Container>
+            </Frame>
+          </MainTemplate>
+        </APL>
+      );
+    }
+}
+```
