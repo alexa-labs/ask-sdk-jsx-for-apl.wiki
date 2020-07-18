@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This project **ask-sdk-jsx-for-apl** is a React-based APL templating framework that allows developers to define APL document within the code. By using the React-style JSX/TSX file format, developers can include Vesper components as XML-style definition for the APL and shorten the APL definition code length, making the development more manageable.
+* This project **ask-sdk-jsx-for-apl** is a React-based APL templating framework that allows developers to define APL document within the code. By using the React-style JSX/TSX file format, developers can include Vesper components as XML-style definition for the APL and shorten the APL definition code length, making the development more manageable.
 
 ### Why should you use Ask-Sdk-Jsx-For-Apl?
 
