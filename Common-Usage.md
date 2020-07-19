@@ -128,7 +128,7 @@ export { LaunchApl };
 
 ### Parameter Binding
 
-* The following example shows a usage of dynamic ask-sdk-jsx-for-apl APL Response to check for the viewport shape on runtime and service different width and height values for the APL documents.
+* The following example shows a usage of dynamic APL Response to check for the viewport shape on runtime and service different width and height values for the APL documents.
 
 ```javascript
 // LaunchIntentHandler.jsx
@@ -206,6 +206,10 @@ export class LaunchApl extends React.Component {
 ```
 
 ***
+
+### Create Reusable Components
+
+* The best way to make an APL component more maintainable and controllable is to break it into multiple components.
 
 * The following example shows the reuse of Container component to serve different content.
 
