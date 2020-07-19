@@ -172,7 +172,7 @@ class LaunchIntentHandler {
 import * as React from 'react';
 import { APL, MainTemplate, Frame, Container, Text } from 'ask-sdk-jsx-for-apl';
 
-export class LaunchApl extends React.Component {
+class LaunchApl extends React.Component {
     constructor(props) {
         super(props);
         this.launchMessage = 'Welcome to my first ask-sdk-jsx-for-apl skill!';
@@ -203,6 +203,7 @@ export class LaunchApl extends React.Component {
       );
     }
 }
+export { LaunchApl };
 ```
 
 ***
