@@ -5,6 +5,8 @@
 * When there is a need of using APL Data Source, data source object must be provided to `dataSources` property of `APL` component.
 
 ```javascript
+// FruitApl.jsx
+...
 class FruitApl extends React.Component {
     render() {
         const fruitData = {
@@ -26,5 +28,59 @@ class FruitApl extends React.Component {
           </APL>
         );
     }
+}
+```
+
+## APL Layout
+
+* The defined React components inside a skill can be reused multiple times to serve different content. They basically serve like [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html).
+
+* There can be times when skill developers want to reduce directive payload size and using [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html) can be a solution for this situation.
+
+```javascript
+// MySkillApl.jsx
+
+import * as React from "react";
+import omit from 'lodash/omit';
+import { APL, MainTemplate, APLComponent } from "ask-sdk-jsx-for-apl";
+
+//Define layouts json to push into APL.
+const layouts = {
+  MyLayout: {
+    parameters: [
+      "parameterText"
+    ],
+    item: [
+      {
+        type: "Text",
+        text: "${parameterText}",
+        width: "100%"
+      }
+    ]
+  }
+}
+
+//Create React Components for the defined layouts.
+const MyLayout = (props) => {
+  return (
+    <>
+      <APLComponent
+        definition={{ ...omit(props, ['children']), type: 'MyLayout' }}>
+      </APLComponent>
+    </>
+  );
+}
+
+//Use Defined Layout React Component inside APL.
+export class MySkillApl extends React.Component {
+  render() {
+    return (
+      <APL layouts={layouts}>
+        <MainTemplate>
+          <MyLayout parameterText="Testing Jsx Layouts" />
+        </MainTemplate>
+      </APL>
+    );
+  }
 }
 ```
