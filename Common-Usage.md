@@ -1,4 +1,4 @@
-* Ask-Sdk-Jsx-For-Apl enables developers the use React components to model their responses. It does so by using JSX and React’s render lifecycle to attach `Alexa.Presentation.APL.RenderDocument` directive to the responseBuilder object. 
+* Ask-Sdk-Jsx-For-Apl enables developers to use React components to model their responses. It does so by using JSX and React’s render lifecycle to attach `Alexa.Presentation.APL.RenderDocument` directive to the responseBuilder object. 
 
 ***
 
