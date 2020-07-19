@@ -154,6 +154,7 @@ class LaunchIntentHandler {
           aplParameters.width = '80vh';
           aplParameters.height = '80vh';
         }
+        //Provide parameters to LaunchApl component.
         const LaunchAplDocument = new AplDocument(
             <LaunchApl aplParameters={aplParameters}/>
         ).getDirective();
@@ -177,6 +178,7 @@ export class LaunchApl extends React.Component {
         this.launchMessage = 'Welcome to my first ask-sdk-jsx-for-apl skill!';
     }
     render() {
+      //width and height parameters are provided from calling elements.
       return (
         <APL theme="dark">
           <MainTemplate>
@@ -202,6 +204,8 @@ export class LaunchApl extends React.Component {
     }
 }
 ```
+
+***
 
 * The following example shows the reuse of Container component to serve different content.
 
