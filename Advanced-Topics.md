@@ -168,3 +168,35 @@ export class FruitApl extends React.Component<{ fruit: object }> {
 
 * In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Ask-Sdk-Jsx-For-Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
 
+## Responsive Templates
+
+* Currently parent-child component relationship is not structured for Responsive Templates ([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)).
+
+* Providing items to these Responsive Templates can be implemented via populating their `listItems` property.
+
+```javascript
+// MyImageList.jsx
+
+import { APL, MainTemplate } from "ask-sdk-jsx-for-apl";
+import { AlexaImageList } from "ask-sdk-jsx-for-apl/alexa-layouts";
+
+const imageList = [
+  {
+    primaryText: "First list item",
+    secondaryText: "Secondary text",
+    imageSource: "https://d2o906d8ln7ui1.cloudfront.net/images/md_gruyere.png"
+  }
+];
+
+export class MyImageList extends React.Component {
+  render() {
+    return (
+      <APL>
+        <MainTemplate>
+          <AlexaImageList listItems={imageList} imageBlurredBackground={true} />
+        </MainTemplate>
+      </APL>
+    );
+  }
+}
+```
