@@ -1,6 +1,6 @@
 ## APL Data Sources
 
-* Although providing data sources to components using [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html) are the encouraged way to bind data to a component on runtime, there can be cases where skill developers need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html).
+* Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
 * When there is a need of using APL Data Source, data source object must be provided to `dataSources` property of `APL` component.
 
@@ -165,3 +165,6 @@ export class FruitApl extends React.Component<{ fruit: object }> {
   }
 }
 ```
+
+* If there is a need to use [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Ask-Sdk-Jsx-For-Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
+
