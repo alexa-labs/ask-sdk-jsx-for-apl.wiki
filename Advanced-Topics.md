@@ -166,5 +166,5 @@ export class FruitApl extends React.Component<{ fruit: object }> {
 }
 ```
 
-* If there is a need to use [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Ask-Sdk-Jsx-For-Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
+* In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Ask-Sdk-Jsx-For-Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
 
