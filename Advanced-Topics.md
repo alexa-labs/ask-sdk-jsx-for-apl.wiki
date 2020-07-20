@@ -2,11 +2,11 @@
 
 Ask-Sdk-Jsx-For-Apl has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
 
-## APL Resources & Styles
+## 1. APL Resources & Styles
 
-* Skill developers may need to use [Resources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-resources.html) and/or [Styles](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-style-definition-and-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
+Skill developers may need to use [Resources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-resources.html) and/or [Styles](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-style-definition-and-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
-* In that case `resources` and/or `styles` must be provided to `APL` component.
+In that case `resources` and/or `styles` must be provided to `APL` component.
 
 ```javascript
 // MyStylesAndResourcesApl.jsx
@@ -43,11 +43,11 @@ export class MyStylesAndResourcesApl extends React.Component {
 }
 ```
 
-## APL Data Sources
+## 2. APL Data Sources
 
-* Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
+Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
-* When there is a need of using APL Data Source, data source object must be provided to `dataSources` property of `APL` component.
+When there is a need of using APL Data Source, data source object must be provided to `dataSources` property of `APL` component.
 
 ```javascript
 // FruitApl.jsx
@@ -76,11 +76,11 @@ export class FruitApl extends React.Component {
 }
 ```
 
-## APL Layout
+## 3. APL Layout
 
-* The defined React components inside a skill can be used multiple times to serve different content. They basically serve like [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html).
+The defined React components inside a skill can be used multiple times to serve different content. They basically serve like [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html).
 
-* There can be times when skill developers want to reduce directive payload size and using [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html) can be a solution for this situation.
+There can be times when skill developers want to reduce directive payload size and using [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html) can be a solution for this situation.
 
 ```javascript
 // MySkillApl.jsx
@@ -130,7 +130,7 @@ export class MySkillApl extends React.Component {
 }
 ```
 
-* If you are coding with **typescript**, you can even leverage IDE auto-completion ability by defining props for your Layout component. 
+If you are coding with **typescript**, you can even leverage IDE auto-completion ability by defining props for your Layout component. 
 
 ```typescript
 // MyLayout.tsx
@@ -151,9 +151,9 @@ export MyLayout = (props: React.PropsWithChildren<MyLayoutProps>) => {
 }
 ```
 
-## VectorGraphic
+## 4. VectorGraphic
 
-* To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic.html) component with Ask-Sdk-Jsx-For-Apl, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline. 
+To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic.html) component with Ask-Sdk-Jsx-For-Apl, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline. 
 
 ```javascript
 // MyGraphicsApl.jsx
@@ -207,11 +207,9 @@ export class MyGraphicsApl extends React.Component {
 
 # APL Commands
 
-* Ask-Sdk-Jsx-For-Apl provides contracts for APL Commands. Therefore it leverages command declarations within typescript usage.
+Ask-Sdk-Jsx-For-Apl provides contracts for APL Commands. Therefore it leverages command declarations within typescript usage. The set of usable commands interfaces can be found under [home page](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki).
 
-* The set of usable commands interfaces can be found under [home page](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki).
-
-* The following sample demonstrates the usage of `AnimateItem` command inside `onMount` property.
+The following sample demonstrates the usage of `AnimateItem` command inside `onMount` property.
 
 ```typescript
 // FruitApl.tsx
@@ -286,15 +284,15 @@ export class FruitApl extends React.Component<{ fruit: object }> {
 }
 ```
 
-* In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Ask-Sdk-Jsx-For-Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
+In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Ask-Sdk-Jsx-For-Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
 
-* In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) with Ask-Sdk-Jsx-For-Apl, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
+In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) with Ask-Sdk-Jsx-For-Apl, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
 
 # Responsive Templates
 
-* Currently parent-child component relationship is not structured for Responsive Templates ([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)).
+Currently parent-child component relationship is not structured for Responsive Templates ([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)).
 
-* Providing items to these Responsive Templates can be implemented via populating their `listItems` property.
+Providing items to these Responsive Templates can be implemented via populating their `listItems` property.
 
 ```javascript
 // MyImageList.jsx
