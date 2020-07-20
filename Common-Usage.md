@@ -37,7 +37,7 @@ class LaunchIntentHandler {
         //React Component render cycle is triggered via getDirective method of AplDocument
         return responseBuilder
             .addDirective(new AplDocument(<LaunchApl />).getDirective())
-            .speak("Welcome to my first Vesper skill")
+            .speak("Welcome to my first JSX for APL skill")
             .getResponse();
     }
 };
