@@ -130,6 +130,27 @@ export class MySkillApl extends React.Component {
 }
 ```
 
+* If you are coding with **typescript**, you can even leverage IDE auto-completion ability by defining props for your Layout component. 
+
+```typescript
+// MyLayout.tsx
+...
+export interface MyLayoutProps {
+  parameterText?: string;
+}
+
+//Create React Components for the defined layouts.
+export MyLayout = (props: React.PropsWithChildren<MyLayoutProps>) => {
+  return (
+    <>
+      <APLComponent
+        definition={{ ...omit(props, ['children']), type: 'MyLayout' }}>
+      </APLComponent>
+    </>
+  );
+}
+```
+
 ## VectorGraphic
 
 * To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic.html) component with Ask-Sdk-Jsx-For-Apl, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline. 
