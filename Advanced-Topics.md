@@ -1,3 +1,48 @@
+# APL Document Properties
+
+Ask-Sdk-Jsx-For-Apl has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
+
+## APL Resources & Styles
+
+* Skill developers may need to use [Resources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-resources.html) and/or [Styles](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-style-definition-and-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
+
+* In that case `resources` and/or `styles` must be provided to `APL` component.
+
+```javascript
+// MyStylesAndResourcesApl.jsx
+...
+const resources = [
+  {
+    colors: {
+      "MyBlue": "#0022f3"
+    }
+  }
+];
+
+const styles = {
+  textJsxStyle: {
+    values: [
+      {
+        fontSize: 24,
+        color: "@MyBlue"
+      }
+    ]
+  }
+}
+
+export class MyStylesAndResourcesApl extends React.Component {
+  render() {
+    return (
+      <APL resources={resources} styles={styles}>
+        <MainTemplate>
+          <Text style="textJsxStyle" text="Testing Jsx Styles" />
+        </MainTemplate>
+      </APL>
+    );
+  }
+}
+```
+
 ## APL Data Sources
 
 * Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
@@ -7,7 +52,7 @@
 ```javascript
 // FruitApl.jsx
 ...
-class FruitApl extends React.Component {
+export class FruitApl extends React.Component {
     render() {
         const fruitData = {
             apple: {
@@ -33,7 +78,7 @@ class FruitApl extends React.Component {
 
 ## APL Layout
 
-* The defined React components inside a skill can be reused multiple times to serve different content. They basically serve like [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html).
+* The defined React components inside a skill can be used multiple times to serve different content. They basically serve like [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html).
 
 * There can be times when skill developers want to reduce directive payload size and using [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html) can be a solution for this situation.
 
@@ -85,7 +130,61 @@ export class MySkillApl extends React.Component {
 }
 ```
 
-## APL Commands
+## VectorGraphic
+
+* To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic.html) component with Ask-Sdk-Jsx-For-Apl, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline. 
+
+```javascript
+// MyGraphicsApl.jsx
+
+import * as React from "react";
+import { APL, MainTemplate, VectorGraphic } from "ask-sdk-jsx-for-apl";
+
+const graphics = {
+  parameterizedCircle: {
+    type: "AVG",
+    version: "1.0",
+    height: 100,
+    width: 100,
+    parameters: [
+      {
+        name: "circleColor",
+        type: "color",
+        default: "black"
+      },
+      {
+        name: "circleBorderWidth",
+        type: "number",
+        default: 2
+      }
+    ],
+    items: [
+      {
+        type: "path",
+        pathData: "M25,50 a25,25 0 1 1 50,0 a25,25 0 1 1 -50,0",
+        stroke: "${circleColor}",
+        strokeWidth: "${circleBorderWidth}",
+        fill: "none"
+      }
+    ]
+  }
+}
+
+export class MyGraphicsApl extends React.Component {
+  render() {
+    return (
+      <APL graphics={graphics}>
+        <MainTemplate>
+          <VectorGraphic source="parameterizedCircle" width={100} height={100}
+            circleColor="red" circleBorderWidth={15} />
+        </MainTemplate>
+      </APL>
+    );
+  }
+}
+```
+
+# APL Commands
 
 * Ask-Sdk-Jsx-For-Apl provides contracts for APL Commands. Therefore it leverages command declarations within typescript usage.
 
@@ -168,7 +267,9 @@ export class FruitApl extends React.Component<{ fruit: object }> {
 
 * In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Ask-Sdk-Jsx-For-Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
 
-## Responsive Templates
+* In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) with Ask-Sdk-Jsx-For-Apl, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
+
+# Responsive Templates
 
 * Currently parent-child component relationship is not structured for Responsive Templates ([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)).
 
