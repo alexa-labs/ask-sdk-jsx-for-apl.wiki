@@ -1,4 +1,5 @@
 - [Home](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki)
 - [Getting Started](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki/Getting-Started)
+- [Core Concepts](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki/Core-Concepts)
 - [Common Usage](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki/Common-Usage)
 - [Advanced Topics](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki/Advanced-Topics)
