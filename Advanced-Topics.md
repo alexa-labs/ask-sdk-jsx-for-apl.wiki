@@ -84,3 +84,84 @@ export class MySkillApl extends React.Component {
   }
 }
 ```
+
+## APL Commands
+
+* Ask-Sdk-Jsx-For-Apl provides contracts for APL Commands. Therefore it leverages command declarations within typescript usage.
+
+* The set of usable commands interfaces can be found under [home page](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki).
+
+* The following sample demonstrates the usage of `AnimateItem` command inside `onMount` property.
+
+```typescript
+// FruitApl.tsx
+
+import * as React from "react";
+import { Frame, Container, Text, Image, APL, MainTemplate, Command } from "ask-sdk-jsx-for-apl";
+
+export class FruitApl extends React.Component<{ fruit: object }> {
+  private buildAnimateCommand(): Command {
+    const command: Command = {
+      type: "AnimateItem",
+      duration: 600,
+      easing: "ease-in-out",
+      value: [
+        {
+          property: "opacity",
+          from: 0,
+          to: 1,
+        },
+        {
+          property: "transform",
+          from: [
+            {
+              translateX: 200,
+            },
+            {
+              rotate: 90,
+            },
+          ],
+          to: [
+            {
+              translateX: "0",
+            },
+            {
+              rotate: 0,
+            },
+          ],
+        },
+      ],
+    };
+    return command;
+  }
+  public render() {
+    return (
+      <APL>
+        <MainTemplate>
+          <Frame width="100vw" height="100vh" backgroundColor="rgb(22,147,165)">
+            <Container
+              width="100vw"
+              height="100vh"
+              alignItems="center"
+              justifyContent="spaceAround"
+            >
+              <Text
+                text="${this.props.fruit.title}"
+                fontSize="50px"
+                color="rgb(251,184,41)"
+              />
+              <Image
+                source="${this.props.fruit.image}"
+                height="60vh"
+                width="30vh"
+                scale="best-fit"
+                onMount={[this.buildAnimateCommand()]}
+              />
+            </Container>
+          </Frame>
+        </MainTemplate>
+      </APL>
+    );
+  }
+}
+```
