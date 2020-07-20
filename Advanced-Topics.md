@@ -109,8 +109,8 @@ const layouts = {
 const MyLayout = (props) => {
   return (
     <>
-      <APLComponent
-        definition={{ ...omit(props, ['children']), type: 'MyLayout' }}>
+      <APLComponent definition={{ ...omit(props, ['children']), type: 'MyLayout' }}>
+       {props.children}
       </APLComponent>
     </>
   );
@@ -143,8 +143,8 @@ export interface MyLayoutProps {
 export MyLayout = (props: React.PropsWithChildren<MyLayoutProps>) => {
   return (
     <>
-      <APLComponent
-        definition={{ ...omit(props, ['children']), type: 'MyLayout' }}>
+      <APLComponent definition={{ ...omit(props, ['children']), type: 'MyLayout' }}>
+       {props.children}
       </APLComponent>
     </>
   );
