@@ -1,4 +1,4 @@
-# Welcome To Ask-Sdk-Jsx-For-Apl
+# JSX for APL
 
 ## Introduction
 
