@@ -123,4 +123,5 @@ Finally, if you are using ASK CLI to develop the skill, you can target the skill
 }
 ```
 
-That's it! When you run `ask deploy` on the root of the workspace, the skill should show the HelloWorldIntent invocation should show the message "Welcome to my first JSX for APL skill!"
+That's it! To build the skill code, run `npm run build` in the `lambda` folder.
+Then, when you run `ask deploy` on the root of the workspace, the skill should show the HelloWorldIntent invocation should show the message "Welcome to my first JSX for APL skill!"
