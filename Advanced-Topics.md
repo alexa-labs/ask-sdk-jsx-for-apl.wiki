@@ -75,6 +75,7 @@ export class FruitApl extends React.Component<{ fruit: object }> {
 }
 ```
 
+
 In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Jsx For Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
 
 ```TypeScript
@@ -174,7 +175,52 @@ export class AnimalApl extends React.Component<{ animal: Animal }> {
 }
 ```
 
-In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) with Jsx For Apl, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
+
+In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) rather than defining a dynamic Command and using it inside a Jsx as a property, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
+
+```TypeScript
+// MyApl.tsx
+//...
+
+const setValueCommand: Command = {
+  type: "SetValue",
+  property: "opacity",
+  value: "${opacity}"
+}
+
+const myCommands = {
+  changeOpacity: {
+    parameters: [
+      "opacity"
+    ],
+    command: setValueCommand
+  }
+}
+
+export class MyApl extends React.Component<{ animal: Animal }> {
+  public render() {
+    const onPress = {
+      type: "changeOpacity",
+      opacity: 0.5,
+    };
+    return (
+      <APL commands={myCommands}>
+        <MainTemplate>
+          <TouchWrapper onPress={[onPress]}>
+            <Image
+              id="animalImage"
+              source={this.props.animal.image}
+              height="60vh"
+              width="30vh"
+              scale="best-fit"
+            />
+          </TouchWrapper>
+        </MainTemplate>
+      </APL>
+    );
+  }
+}
+```
 
 # 2. Responsive Templates
 
