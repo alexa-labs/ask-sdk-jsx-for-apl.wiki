@@ -611,4 +611,4 @@ call `.getDirective()` to get the directive object. Simple as that!
 ## Getting Started
 
 To find out more on how to set up a skill and start using JSX for APL, check out
-the Getting Started guide [here](Getting-Started.md).
+the [Getting Started](Getting-Started.md) guide.
