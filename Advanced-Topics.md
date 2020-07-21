@@ -1,8 +1,122 @@
-# APL Document Properties
+# 1. APL Commands
 
-Ask-Sdk-Jsx-For-Apl has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
+Jsx For Apl provides contracts for APL Commands. Therefore it leverages command declarations within typescript usage. The set of usable commands interfaces can be found under [Which APL Components does Jsx for Apl provide](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki#2-which-apl-components-does-jsx-for-apl-provide) section.
 
-## 1. APL Resources & Styles
+The following sample demonstrates the usage of `AnimateItem` command inside `onMount` property.
+
+```TypeScript
+// FruitApl.tsx
+
+import * as React from "react";
+import { Frame, Container, Text, Image, APL, MainTemplate, Command } from "ask-sdk-jsx-for-apl";
+
+export class FruitApl extends React.Component<{ fruit: object }> {
+  
+  public render() {
+    return (
+      <APL>
+        <MainTemplate>
+          <Frame width="100vw" height="100vh" backgroundColor="rgb(22,147,165)">
+            <Container
+              width="100vw"
+              height="100vh"
+              alignItems="center"
+              justifyContent="spaceAround"
+            >
+              <Text text="${this.props.fruit.title}" fontSize="50px" color="rgb(251,184,41)" />
+              <Image
+                source="${this.props.fruit.image}"
+                height="60vh"
+                width="30vh"
+                scale="best-fit"
+                onMount={[this.buildAnimateCommand()]}
+              />
+            </Container>
+          </Frame>
+        </MainTemplate>
+      </APL>
+    );
+  }
+
+  private buildAnimateCommand(): Command {
+    const command: Command = {
+      type: "AnimateItem",
+      duration: 600,
+      easing: "ease-in-out",
+      value: [
+        {
+          property: "opacity",
+          from: 0,
+          to: 1,
+        },
+        {
+          property: "transform",
+          from: [
+            {
+              translateX: 200,
+            },
+            {
+              rotate: 90,
+            },
+          ],
+          to: [
+            {
+              translateX: "0",
+            },
+            {
+              rotate: 0,
+            },
+          ],
+        },
+      ],
+    };
+    return command;
+  }
+}
+```
+
+In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Jsx For Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
+
+In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) with Jsx For Apl, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
+
+# 2. Responsive Templates
+
+Currently parent-child component relationship for Responsive Templates([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)) is not supported by Jsx for APL yet.
+
+The solution of providing items to these Responsive Templates can be implemented via populating their `listItems` property.
+
+```javascript
+// MyImageList.jsx
+
+import { APL, MainTemplate } from "ask-sdk-jsx-for-apl";
+import { AlexaImageList } from "ask-sdk-jsx-for-apl/alexa-layouts";
+
+const imageList = [
+  {
+    primaryText: "First list item",
+    secondaryText: "Secondary text",
+    imageSource: "https://d2o906d8ln7ui1.cloudfront.net/images/md_gruyere.png"
+  }
+];
+
+export class MyImageList extends React.Component {
+  render() {
+    return (
+      <APL>
+        <MainTemplate>
+          <AlexaImageList listItems={imageList} imageBlurredBackground={true} />
+        </MainTemplate>
+      </APL>
+    );
+  }
+}
+```
+
+# 1. APL Document Properties
+
+Jsx For Apl has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
+
+## 1.1. APL Resources & Styles
 
 Skill developers may need to use [Resources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-resources.html) and/or [Styles](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-style-definition-and-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
@@ -43,7 +157,7 @@ export class MyStylesAndResourcesApl extends React.Component {
 }
 ```
 
-## 2. APL Data Sources
+## 1.2. APL Data Sources
 
 Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
@@ -76,7 +190,7 @@ export class FruitApl extends React.Component {
 }
 ```
 
-## 3. APL Layout
+## 1.3. APL Layout
 
 The defined React components inside a skill can be used multiple times to serve different content. They basically serve like [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html).
 
@@ -151,9 +265,9 @@ export MyLayout = (props: React.PropsWithChildren<MyLayoutProps>) => {
 }
 ```
 
-## 4. VectorGraphic
+## 1.4. VectorGraphic
 
-To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic.html) component with Ask-Sdk-Jsx-For-Apl, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline. 
+To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic.html) component with Jsx For Apl, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline. 
 
 ```javascript
 // MyGraphicsApl.jsx
@@ -198,122 +312,6 @@ export class MyGraphicsApl extends React.Component {
         <MainTemplate>
           <VectorGraphic source="parameterizedCircle" width={100} height={100}
             circleColor="red" circleBorderWidth={15} />
-        </MainTemplate>
-      </APL>
-    );
-  }
-}
-```
-
-# APL Commands
-
-Ask-Sdk-Jsx-For-Apl provides contracts for APL Commands. Therefore it leverages command declarations within typescript usage. The set of usable commands interfaces can be found under [home page](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki).
-
-The following sample demonstrates the usage of `AnimateItem` command inside `onMount` property.
-
-```typescript
-// FruitApl.tsx
-
-import * as React from "react";
-import { Frame, Container, Text, Image, APL, MainTemplate, Command } from "ask-sdk-jsx-for-apl";
-
-export class FruitApl extends React.Component<{ fruit: object }> {
-  private buildAnimateCommand(): Command {
-    const command: Command = {
-      type: "AnimateItem",
-      duration: 600,
-      easing: "ease-in-out",
-      value: [
-        {
-          property: "opacity",
-          from: 0,
-          to: 1,
-        },
-        {
-          property: "transform",
-          from: [
-            {
-              translateX: 200,
-            },
-            {
-              rotate: 90,
-            },
-          ],
-          to: [
-            {
-              translateX: "0",
-            },
-            {
-              rotate: 0,
-            },
-          ],
-        },
-      ],
-    };
-    return command;
-  }
-  public render() {
-    return (
-      <APL>
-        <MainTemplate>
-          <Frame width="100vw" height="100vh" backgroundColor="rgb(22,147,165)">
-            <Container
-              width="100vw"
-              height="100vh"
-              alignItems="center"
-              justifyContent="spaceAround"
-            >
-              <Text
-                text="${this.props.fruit.title}"
-                fontSize="50px"
-                color="rgb(251,184,41)"
-              />
-              <Image
-                source="${this.props.fruit.image}"
-                height="60vh"
-                width="30vh"
-                scale="best-fit"
-                onMount={[this.buildAnimateCommand()]}
-              />
-            </Container>
-          </Frame>
-        </MainTemplate>
-      </APL>
-    );
-  }
-}
-```
-
-In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Ask-Sdk-Jsx-For-Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
-
-In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) with Ask-Sdk-Jsx-For-Apl, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
-
-# Responsive Templates
-
-Currently parent-child component relationship is not structured for Responsive Templates ([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)).
-
-Providing items to these Responsive Templates can be implemented via populating their `listItems` property.
-
-```javascript
-// MyImageList.jsx
-
-import { APL, MainTemplate } from "ask-sdk-jsx-for-apl";
-import { AlexaImageList } from "ask-sdk-jsx-for-apl/alexa-layouts";
-
-const imageList = [
-  {
-    primaryText: "First list item",
-    secondaryText: "Secondary text",
-    imageSource: "https://d2o906d8ln7ui1.cloudfront.net/images/md_gruyere.png"
-  }
-];
-
-export class MyImageList extends React.Component {
-  render() {
-    return (
-      <APL>
-        <MainTemplate>
-          <AlexaImageList listItems={imageList} imageBlurredBackground={true} />
         </MainTemplate>
       </APL>
     );
