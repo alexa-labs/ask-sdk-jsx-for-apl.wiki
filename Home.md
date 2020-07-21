@@ -4,29 +4,29 @@
 
 This project **Jsx for Apl** is a React-based APL templating framework that allows developers to define APL document within the code. By using the React-style JSX/TSX file format, developers can include Jsx for Apl components as XML-style definition for the APL and shorten the APL definition code length, making the development more manageable.
 
-### 1.1 Why should you use Jsx for Apl?
+### 1.1. Why should you use Jsx for Apl?
 
 Jsx for Apl has many benefits over standard JSON-based APL templates, such as the following aspects.
 
 
-#### 1.1.1 Code-First Approach
+#### 1.1.1. Code-First Approach
 
 Jsx for Apl uses React-based components to define each APL document. By using JSX files to include XML-based APL document declaration and defining the document in an encapsulated React component, skill developers can simply import and include the component into the response as a natural Javascript/Typescript code. 
 
 
-#### 1.1.2 Dynamic APL Response
+#### 1.1.2. Dynamic APL Response
 
 By leveraging React's component render lifecycle, Jsx for Apl can dynamically change the custom component's behaviour and minimize the returned APL document size.
 
 For example, suppose a chess game skill is developed using APL. In traditional JSON-based APL definition, the positions and padding for each board slot must be defined most likely in datasource section and each piece will need to refer to the spacing definition in the datasource. With Jsx for Apl, the complexity is reduced since the spacing calculation is done on the Lambda, freeing up the APL document for more details.
 
 
-#### 1.1.3 Readability, Reusability and Reliability
+#### 1.1.3. Readability, Reusability and Reliability
 
 In the traditional JSON-based APL, a reuse of components can get complicated. Without use of layouts, multiple copies of same structure can exist and code change management can get very complex. With Jsx for Apl, however, the reusability issue is resolved by simply creating new instances of a defined component class, making changes very fast and reliable.
 
 
-#### 1.1.5 IDE Auto-completion Ability
+#### 1.1.5. IDE Auto-completion Ability
 
 IDEs like Visual Studio code or IntelliJ IDEA provides auto-completion feature since Jsx for Apl provides APL React components with the relevant properties. 
 
