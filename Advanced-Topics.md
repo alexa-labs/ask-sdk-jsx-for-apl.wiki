@@ -77,6 +77,103 @@ export class FruitApl extends React.Component<{ fruit: object }> {
 
 In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Jsx For Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
 
+```TypeScript
+// JumpIntentHandler.tsx
+
+import * as React from "react";
+import { HandlerInput, RequestHandler } from "ask-sdk";
+import { Command } from "ask-sdk-jsx-for-apl";
+import { interfaces } from "ask-sdk-model";
+
+export class JumpIntentHandler implements RequestHandler {
+  canHandle(handlerInput: HandlerInput): boolean | Promise<boolean> {
+    //...
+  }
+
+  handle(handlerInput: HandlerInput) {
+    const responseBuilder = handlerInput.responseBuilder;
+    responseBuilder.addDirective({
+      type: "Alexa.Presentation.APL.ExecuteCommands",
+      token: "animalAplToken",
+      commands: [
+        this.getJumpCommand() as interfaces.alexa.presentation.apl.SequentialCommand,
+      ],
+    });
+    return responseBuilder.getResponse();
+  }
+
+  getJumpCommand(): Command {
+    const jumpCommand: Command = {
+      type: "Sequential",
+      commands: [
+        this.getMoveAnimation(0, -200, "animalImage"),
+        this.getMoveAnimation(-200, 0, "animalImage"),
+      ],
+    };
+    return jumpCommand;
+  }
+
+  getMoveAnimation(fromY: number, toY: number, componentId: string): Command {
+    const moveAnimation: Command = {
+      type: "AnimateItem",
+      duration: 500,
+      value: [
+        {
+          property: "transform",
+          from: [
+            {
+              translateY: fromY,
+            },
+          ],
+          to: [
+            {
+              translateY: toY,
+            },
+          ],
+        },
+      ],
+      componentId: componentId,
+    };
+    return moveAnimation;
+  }
+}
+```
+
+```TypeScript
+// AnimalApl.tsx
+//...
+
+export class AnimalApl extends React.Component<{ animal: Animal }> {
+  public render() {
+    return (
+      <APL token="animalAplToken">
+        <MainTemplate>
+          <Frame width="100vw" height="100vh" backgroundColor="rgb(22,147,165)">
+            <Container
+              width="100vw"
+              height="100vh"
+              alignItems="center"
+              justifyContent="spaceAround"
+            >
+              <Text text={this.props.animal.title} fontSize="50px"
+                color="rgb(251,184,41)"
+              />
+              <Image
+                id="animalImage"
+                source={this.props.animal.image}
+                height="60vh"
+                width="30vh"
+                scale="best-fit"
+              />
+            </Container>
+          </Frame>
+        </MainTemplate>
+      </APL>
+    );
+  }
+}
+```
+
 In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) with Jsx For Apl, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
 
 # 2. Responsive Templates
