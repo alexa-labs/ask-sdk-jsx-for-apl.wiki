@@ -376,7 +376,8 @@ class MyAplColumn extends React.Component {
         );
     }
 }
-
+```
+``` JSX
 // APL Document Component
 import * as React from 'react';
 import {APL, MainTemplate, Container, Text, Image } from 'ask-sdk-jsx-for-apl';
@@ -403,16 +404,6 @@ class MyAplDocument extends React.Component {
         ];
     }
 
-    renderFruitContent(fruit) {
-        return (
-            <>
-                <Text text={ fruit.name } />
-                <Image source={ fruit.imgUrl } />
-                <Text text={ fruit.description } />
-            </>
-        );
-    }
-
     render() {
         return (
             <APL theme="dark">
@@ -432,9 +423,20 @@ class MyAplDocument extends React.Component {
             </APL>
         );
     }
+
+    renderFruitContent(fruit) {
+        return (
+            <>
+                <Text text={ fruit.name } />
+                <Image source={ fruit.imgUrl } />
+                <Text text={ fruit.description } />
+            </>
+        );
+    }
+
 }
-
-
+```
+```JSX
 // ASK SDK Intent Handler
 import { AplDocument } from 'ask-sdk-jsx-for-apl';
 
@@ -498,7 +500,7 @@ documentation.
 
 ### 1. Document Structure
 
-```JSX
+```HTML
 // Main APL Document
 <APL theme="dark">
     <MainTemplate>
@@ -514,7 +516,6 @@ tag.
 ### 2. React Component Lifecycle
 
 ```JSX
-// Main APL Document
 
 constructor(props) {
     super(props);
@@ -522,7 +523,8 @@ constructor(props) {
         // ...
     ];
 }
-
+```
+```JSX
 renderFruitContent(fruit) {
     return (
         <>
@@ -532,8 +534,8 @@ renderFruitContent(fruit) {
         </>
     );
 }
-
-
+```
+```JSX
 // within render()
 <Container width="100%" height="80vh" direction="row">
     {
@@ -568,7 +570,8 @@ class MyAplColumn extends React.Component {
         );
     }
 }
-
+```
+```JSX
 // Main Document: render()
 this.fruits.map(fruit => {
     return (
