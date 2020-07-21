@@ -112,11 +112,11 @@ export class MyImageList extends React.Component {
 }
 ```
 
-# 1. APL Document Properties
+# 3. APL Document Properties
 
 Jsx For Apl has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
 
-## 1.1. APL Resources & Styles
+## 3.1. APL Resources & Styles
 
 Skill developers may need to use [Resources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-resources.html) and/or [Styles](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-style-definition-and-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
@@ -157,7 +157,7 @@ export class MyStylesAndResourcesApl extends React.Component {
 }
 ```
 
-## 1.2. APL Data Sources
+## 3.2. APL Data Sources
 
 Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
@@ -190,7 +190,7 @@ export class FruitApl extends React.Component {
 }
 ```
 
-## 1.3. APL Layout
+## 3.3. APL Layout
 
 The defined React components inside a skill can be used multiple times to serve different content. They basically serve like [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html).
 
@@ -265,7 +265,7 @@ export MyLayout = (props: React.PropsWithChildren<MyLayoutProps>) => {
 }
 ```
 
-## 1.4. VectorGraphic
+## 3.4. VectorGraphic
 
 To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic.html) component with Jsx For Apl, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline. 
 
