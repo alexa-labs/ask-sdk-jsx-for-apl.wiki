@@ -23,7 +23,7 @@ Now add a file `lambda/apl/HelloWorldApl.jsx` and copy the following component c
 import * as React from 'react';
 import { APL, MainTemplate, Container, Text } from 'ask-sdk-jsx-for-apl';
 
-export default class HelloWorldApl extends React.Component {
+export class HelloWorldApl extends React.Component {
     constructor(props) {
         super(props);
         this.launchMessage = 'Welcome to my first JSX for APL skill!';
@@ -52,7 +52,8 @@ Then, in your `index.jsx`, add the APL document that we have just defined as an 
 
 ```JSX
 // Top of index.js
-const HelloWorldApl = require('./apl/HelloWorldApl');
+const {AplDocument} = require('ask-sdk-jsx-for-apl');
+const {HelloWorldApl} = require('./apl/HelloWorldApl');
 
 ... Skill Code ...
 
@@ -97,7 +98,7 @@ In the `package.json` file, add the build script to the npm scripts.
 {
     // ... package.json ...
     "scripts": {
-        "build": "rm -rf dist && babel . --out-dir dist/ --ignore node_modules && cp -r ./node_modules ./dist/"
+        "build": "rm -rf dist && babel . --out-dir dist/ --ignore node_modules && cp -r ./package.json ./dist/"
     }
 }
 ```
