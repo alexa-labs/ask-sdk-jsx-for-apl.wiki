@@ -4,15 +4,16 @@ Jsx For Apl provides contracts for APL Commands. Therefore it leverages command 
 
 The following sample demonstrates the usage of `AnimateItem` command inside `onMount` property.
 
-```TypeScript
+```js
 // FruitApl.tsx
 
 import * as React from "react";
+import { Fruit } from "./data_types";
 import { Frame, Container, Text, Image, APL, MainTemplate, Command } from "ask-sdk-jsx-for-apl";
 
-export class FruitApl extends React.Component<{ fruit: object }> {
+export class FruitApl extends React.Component<{ fruit: Fruit }> {
 
-  public render() {
+  render() {
     return (
       <APL>
         <MainTemplate>
@@ -35,10 +36,10 @@ export class FruitApl extends React.Component<{ fruit: object }> {
           </Frame>
         </MainTemplate>
       </APL>
-    );
+    )
   }
 
-  private buildAnimateCommand(): Command {
+  buildAnimateCommand(): Command {
     const command: Command = {
       type: "AnimateItem",
       duration: 600,
@@ -78,7 +79,7 @@ export class FruitApl extends React.Component<{ fruit: object }> {
 
 In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Jsx For Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
 
-```TypeScript
+```js
 // JumpIntentHandler.tsx
 
 import * as React from "react";
@@ -140,12 +141,12 @@ export class JumpIntentHandler implements RequestHandler {
 }
 ```
 
-```TypeScript
+```js
 // AnimalApl.tsx
 //...
 
 export class AnimalApl extends React.Component<{ animal: Animal }> {
-  public render() {
+  render() {
     return (
       <APL token="animalAplToken">
         <MainTemplate>
@@ -176,9 +177,9 @@ export class AnimalApl extends React.Component<{ animal: Animal }> {
 ```
 
 
-In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) rather than defining a dynamic Command and using it inside a Jsx as a property, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
+In case of using [User-defined Commands](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-user-commands.html) rather than defining a dynamic Command and using it inside Jsx as a property, `commands` property must be provided to APL component: `<APL commands={commands_map}>`
 
-```TypeScript
+```js
 // MyApl.tsx
 //...
 
@@ -198,7 +199,7 @@ const myCommands = {
 }
 
 export class MyApl extends React.Component<{ animal: Animal }> {
-  public render() {
+  render() {
     const onPress = {
       type: "changeOpacity",
       opacity: 0.5,
@@ -228,7 +229,7 @@ Currently parent-child component relationship for Responsive Templates([AlexaIma
 
 The solution of providing items to these Responsive Templates can be implemented via populating their `listItems` property.
 
-```javascript
+```js
 // MyImageList.jsx
 
 import { APL, MainTemplate } from "ask-sdk-jsx-for-apl";
@@ -307,23 +308,23 @@ Skill developers may need to use [APL Data Sources](https://developer.amazon.com
 When there is a need of using APL Data Source, data source object must be provided to `dataSources` property of `APL` component.
 
 ```javascript
-// FruitApl.jsx
+// CheeseApl.jsx
 ...
-export class FruitApl extends React.Component {
+export class CheeseApl extends React.Component {
     render() {
-        const fruitData = {
-            apple: {
-                title: "apple",
-                image: "https://m.media-amazon.com/images/G/01/voicehub/vesper_fruit_skill/licensed_images/Apple.jpg"
+        const cheeseData = {
+            gruyere: {
+                title: "Gruyere",
+                image: "https://d2o906d8ln7ui1.cloudfront.net/images/md_gruyere.png"
             }
         };
         return (
-            <APL dataSources={fruitData}>
+            <APL dataSources={cheeseData}>
             <MainTemplate parameters={["payload"]}>
               <Frame width="100vw" height="100vh" backgroundColor="rgb(22,147,165)">
                 <Container width="100vw" height="100vh" alignItems="center" justifyContent="spaceAround">
-                  <Text text="${payload.apple.title}" fontSize="50px" color="rgb(251,184,41)" />
-                  <Image source="${payload.apple.image}" height="60vh" width="30vh" scale="best-fit" />
+                  <Text text="${payload.gruyere.title}" fontSize="50px" color="rgb(251,184,41)" />
+                  <Image source="${payload.gruyere.image}" height="60vh" width="30vh" scale="best-fit" />
                 </Container>
               </Frame>
             </MainTemplate>
