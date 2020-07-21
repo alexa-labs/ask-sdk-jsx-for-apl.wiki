@@ -52,6 +52,7 @@ Then, in your `index.jsx`, add the APL document that we have just defined as an 
 
 ```JSX
 // Top of index.js
+const React = require('react');
 const {AplDocument} = require('ask-sdk-jsx-for-apl');
 const {HelloWorldApl} = require('./apl/HelloWorldApl');
 
