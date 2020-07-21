@@ -1,6 +1,6 @@
 # 1. APL Commands
 
-Jsx For Apl provides contracts for APL Commands. Therefore it leverages command declarations within typescript usage. The set of usable commands interfaces can be found under [Which APL Components does Jsx for Apl provide](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki#2-which-apl-components-does-jsx-for-apl-provide) section.
+JSX for APL provides contracts for APL Commands. Therefore it leverages command declarations within typescript usage. The set of usable commands interfaces can be found under [Which APL Components does JSX for APL provide](https://github.com/alexa-labs/ask-sdk-jsx-for-apl/wiki#2-which-apl-components-does-jsx-for-apl-provide) section.
 
 The following sample demonstrates the usage of `AnimateItem` command inside `onMount` property.
 
@@ -77,7 +77,7 @@ export class FruitApl extends React.Component<{ fruit: Fruit }> {
 ```
 
 
-In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with Jsx For Apl, `token` property must be provided to APL component: `<APL token="token_name">`.
+In case of using [Execute Command Directive](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-interface.html#executecommands-directive) with JSX for APL, `token` property must be provided to APL component: `<APL token="token_name">`.
 
 ```js
 // JumpIntentHandler.tsx
@@ -225,7 +225,7 @@ export class MyApl extends React.Component<{ animal: Animal }> {
 
 # 2. Responsive Templates
 
-Currently parent-child component relationship for Responsive Templates([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)) is not supported by Jsx for APL yet.
+Currently parent-child component relationship for Responsive Templates([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)) is not supported by JSX for APL yet.
 
 The solution of providing items to these Responsive Templates can be implemented via populating their `listItems` property.
 
@@ -258,7 +258,7 @@ export class MyImageList extends React.Component {
 
 # 3. APL Document Properties
 
-Jsx For Apl has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
+JSX for APL has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
 
 ## 3.1. APL Resources & Styles
 
