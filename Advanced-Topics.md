@@ -258,11 +258,11 @@ export class MyImageList extends React.Component {
 
 # 3. APL Document Properties
 
-JSX for APL has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
+JSX for APL has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document-v1-3.html#document-properties) inside `APL` component. You can check some of the example use cases below.
 
 ## 3.1. APL Resources & Styles
 
-Skill developers may need to use [Resources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-resources.html) and/or [Styles](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-style-definition-and-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
+Skill developers may need to use [Resources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-resources-v1-3.html) and/or [Styles](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-style-definition-and-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
 In that case `resources` and/or `styles` must be provided to `APL` component.
 
@@ -303,7 +303,7 @@ export class MyStylesAndResourcesApl extends React.Component {
 
 ## 3.2. APL Data Sources
 
-Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
+Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation-v1-3.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
 When there is a need of using APL Data Source, data source object must be provided to `dataSources` property of `APL` component.
 
@@ -411,7 +411,7 @@ export MyLayout = (props: React.PropsWithChildren<MyLayoutProps>) => {
 
 ## 3.4. VectorGraphic
 
-To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic.html) component with JSX for APL, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline.
+To use [VectorGraphic](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-vectorgraphic-v1-3.html) component with JSX for APL, `graphics` property must be provided inside `APL` component following [Vector Graphic Format](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-avg-format.html#properties) guideline.
 
 ```javascript
 // MyGraphicsApl.jsx
