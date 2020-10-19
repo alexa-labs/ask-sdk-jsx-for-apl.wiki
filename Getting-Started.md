@@ -10,11 +10,11 @@ When created and deployed successfully, your skill code should be in `lambda` fo
 
 ## Install JSX for APL
 
-Go into the `lambda` folder and install `ask-sdk-jsx-for-apl` NPM package as well as the React dependencies listed in commands below.
+Go into the `lambda` folder and install `ask-sdk-jsx-for-apl` NPM package as well as the React and ask-sdk dependencies listed in commands below.
 
 ```
 > cd lambda
-> npm install -S ask-sdk-jsx-for-apl react react-dom
+> npm install -S ask-sdk-jsx-for-apl ask-sdk react react-dom
 ```
 
 Now add a file `lambda/apl/HelloWorldApl.jsx` and copy the following component code:
