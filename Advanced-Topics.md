@@ -225,30 +225,23 @@ export class MyApl extends React.Component<{ animal: Animal }> {
 
 # 2. Responsive Templates
 
-Currently parent-child component relationship for Responsive Templates([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)) is not supported by JSX for APL yet.
-
-The solution of providing items to these Responsive Templates can be implemented via populating their `listItems` property.
+Parent-child component relationship for Responsive Templates([AlexaImageList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-image-list-layout.html), [AlexaLists](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-lists-layout.html), [AlexaPaginatedList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-paginated-list-layout.html), [AlexaTextList](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-alexa-text-list-layout.html)) is supported by JSX for APL.
 
 ```js
 // MyImageList.jsx
 
 import { APL, MainTemplate } from "ask-sdk-jsx-for-apl";
-import { AlexaImageList } from "ask-sdk-jsx-for-apl/alexa-layouts";
-
-const imageList = [
-  {
-    primaryText: "First list item",
-    secondaryText: "Secondary text",
-    imageSource: "https://d2o906d8ln7ui1.cloudfront.net/images/md_gruyere.png"
-  }
-];
+import { AlexaImageList, AlexaImageListItem } from "ask-sdk-jsx-for-apl/alexa-layouts";
 
 export class MyImageList extends React.Component {
   render() {
     return (
       <APL>
         <MainTemplate>
-          <AlexaImageList listItems={imageList} imageBlurredBackground={true} />
+          <AlexaImageList imageBlurredBackground={true}>
+            <AlexaImageListItem primaryText="First list item" secondaryText="First Secondary text" imageSource="https://d2o906d8ln7ui1.cloudfront.net/images/md_gruyere.png" />
+            <AlexaImageListItem primaryText="Second list item" secondaryText="Second Secondary text" imageSource="https://d2o906d8ln7ui1.cloudfront.net/images/md_gruyere.png" />
+          </AlexaImageList>
         </MainTemplate>
       </APL>
     );
@@ -258,7 +251,7 @@ export class MyImageList extends React.Component {
 
 # 3. APL Document Properties
 
-JSX for APL has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document-v1-3.html#document-properties) inside `APL` component. You can check some of the example use cases below.
+JSX for APL has one to one property mapping with [APL Document Properties](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-document.html#document-properties) inside `APL` component. You can check some of the example use cases below.
 
 ## 3.1. APL Resources & Styles
 
@@ -303,7 +296,7 @@ export class MyStylesAndResourcesApl extends React.Component {
 
 ## 3.2. APL Data Sources
 
-Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation-v1-3.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
+Skill developers may need to use [APL Data Sources](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-source.html) and use them via [APL Data-Binding](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-data-binding-evaluation.html) rather than binding data to a component on runtime utilizing [React Props](https://reactjs.org/docs/components-and-props.html) or [React Context](https://reactjs.org/docs/context.html).
 
 When there is a need of using APL Data Source, data source object must be provided to `dataSources` property of `APL` component.
 
@@ -340,47 +333,36 @@ The defined React components inside a skill can be used multiple times to serve 
 
 There can be times when skill developers want to reduce directive payload size and using [APL Layout](https://developer.amazon.com/en-US/docs/alexa/alexa-presentation-language/apl-layout.html) can be a solution for this situation.
 
+The solution can be achieved by using `AplLayout` component inside a JSX template.
+
 ```javascript
 // MySkillApl.jsx
 
 import * as React from "react";
 import omit from 'lodash/omit';
-import { APL, MainTemplate, APLComponent } from "ask-sdk-jsx-for-apl";
+import { APL, MainTemplate, AplLayout, Container, Text } from "ask-sdk-jsx-for-apl";
 
-//Define layouts json to push into APL.
-const layouts = {
-  MyLayout: {
-    parameters: [
-      "parameterText"
-    ],
-    item: [
-      {
-        type: "Text",
-        text: "${parameterText}",
-        width: "100%"
-      }
-    ]
+//Create custom layout.
+const MyTextLayout = (props) => {
+    return (
+    <>
+      <AplLayout name="MyTextLayout">
+       <Container width="100vw" height="100vh" direction="column">
+        <Text text={props.text}>
+       </Container>
+      </AplLayout>
+    </>
+    );
   }
 }
 
-//Create React Components for the defined layouts.
-const MyLayout = (props) => {
-  return (
-    <>
-      <APLComponent definition={{ ...omit(props, ['children']), type: 'MyLayout' }}>
-       {props.children}
-      </APLComponent>
-    </>
-  );
-}
-
-//Use Defined Layout React Component inside APL.
+//Use the defined custom layout inside APL.
 export class MySkillApl extends React.Component {
   render() {
     return (
-      <APL layouts={layouts}>
+      <APL>
         <MainTemplate>
-          <MyLayout parameterText="Testing Jsx Layouts" />
+          <MyTextLayout text="Testing Jsx Layouts" />
         </MainTemplate>
       </APL>
     );
@@ -391,21 +373,26 @@ export class MySkillApl extends React.Component {
 If you are coding with **typescript**, you can even leverage IDE auto-completion ability by defining props for your Layout component.
 
 ```typescript
-// MyLayout.tsx
+// MyTextLayout.tsx
 ...
-export interface MyLayoutProps {
-  parameterText?: string;
+//Layout properties
+interface MyTextProps {
+  text: string;
 }
 
-//Create React Components for the defined layouts.
-export MyLayout = (props: React.PropsWithChildren<MyLayoutProps>) => {
-  return (
+//Create custom layout component.
+class MyTextLayout extends React.Component<MyTextProps> {
+  public render() {
+    return (
     <>
-      <APLComponent definition={{ ...omit(props, ['children']), type: 'MyLayout' }}>
-       {props.children}
-      </APLComponent>
+      <AplLayout name="MyTextLayout">
+       <Container width="100vw" height="100vh" direction="column">
+        <Text text={this.props.text}>
+       </Container>
+      </AplLayout>
     </>
-  );
+    );
+  }
 }
 ```
 
