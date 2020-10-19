@@ -348,7 +348,7 @@ const MyTextLayout = (props) => {
     <>
       <AplLayout name="MyTextLayout">
        <Container width="100vw" height="100vh" direction="column">
-        <Text text={props.text}>
+        <Text text={props.text} />
        </Container>
       </AplLayout>
     </>
@@ -387,7 +387,7 @@ class MyTextLayout extends React.Component<MyTextProps> {
     <>
       <AplLayout name="MyTextLayout">
        <Container width="100vw" height="100vh" direction="column">
-        <Text text={this.props.text}>
+        <Text text={this.props.text} />
        </Container>
       </AplLayout>
     </>
