@@ -46,7 +46,7 @@ very difficult to track down and creates excessively redundant JSON lines.
 ```JS
 {
     "type": "APL",
-    "version": "1.3",
+    "version": "1.4",
     "mainTemplate": {
         "parameters": [
             "payload"
