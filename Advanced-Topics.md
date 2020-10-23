@@ -24,9 +24,9 @@ export class FruitApl extends React.Component<{ fruit: Fruit }> {
               alignItems="center"
               justifyContent="spaceAround"
             >
-              <Text text="${this.props.fruit.title}" fontSize="50px" color="rgb(251,184,41)" />
+              <Text text={this.props.fruit.title} fontSize="50px" color="rgb(251,184,41)" />
               <Image
-                source="${this.props.fruit.image}"
+                source={this.props.fruit.image}
                 height="60vh"
                 width="30vh"
                 scale="best-fit"
